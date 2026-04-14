@@ -1,0 +1,46 @@
+---
+title: "workshop 5"
+format: html
+author: Kevin
+---
+
+```{r}
+library(tidyverse)
+library(ggplot2)
+library(palmerpenguins)
+```
+
+## Data Cleaning {#sec-cleaning}
+
+See Section @sec-cleaning for details on how the data was prepared.
+
+```{r}
+#| label: fig-bill
+#| fig-cap: "Bill length vs flipper length"
+ggplot(penguins, aes(x = flipper_length_mm, y = bill_length_mm)) +
+  geom_point()
+```
+
+Figure @fig-bill shows the relationship between flipper length and bill length.
+
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Summary statistics of the penguins dataset"
+knitr::kable(summary(penguins))
+```
+
+See Table @tbl-summary for summary statistics of the dataset.
+
+```{r}
+#| label: fig-species
+#| fig-cap: "Species with island"
+str(penguins)
+
+penguins |>
+  select(island,species) |>
+  ggplot(aes( species,island))+
+  geom_col()
+
+```
+
+@fig-species showing the the numbers of species in different island
